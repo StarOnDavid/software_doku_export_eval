@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  confluence-publisher:
+    image: confluencepublisher/confluence-publisher:0.19.0
+    container_name: confluence-publisher
+    volumes:
+      # Mount current directory as AsciiDoc root
+      - .:/var/asciidoc-root-folder:ro
+      # Optional: Mount build folder to inspect generated HTML
+      # - ./build:/build
+    environment:
+      # Required: Confluence Connection
+      ROOT_CONFLUENCE_URL: ${ROOT_CONFLUENCE_URL}
+      USERNAME: ${USERNAME}
+      PASSWORD: ${PASSWORD}
+
+      # Required: Space Configuration
+      SPACE_KEY: ${SPACE_KEY}
+      ANCESTOR_ID: ${ANCESTOR_ID}
+
+      # Optional: AsciiDoc Configuration
+      ASCIIDOC_ROOT_FOLDER: ${ASCIIDOC_ROOT_FOLDER:-/var/asciidoc-root-folder}
+      SOURCE_ENCODING: ${SOURCE_ENCODING:-UTF-8}
+
+      # Optional: Page Customization
+      PAGE_TITLE_PREFIX: ${PAGE_TITLE_PREFIX:-}
+      PAGE_TITLE_SUFFIX: ${PAGE_TITLE_SUFFIX:-}
+
+      # Optional: Publishing Behavior
+      PUBLISHING_STRATEGY: ${PUBLISHING_STRATEGY:-APPEND_TO_ANCESTOR}
+      ORPHAN_REMOVAL_STRATEGY: ${ORPHAN_REMOVAL_STRATEGY:-KEEP_ORPHANS}
+      VERSION_MESSAGE: ${VERSION_MESSAGE:-Published from AsciiDoc}
+      NOTIFY_WATCHERS: ${NOTIFY_WATCHERS:-true}
+
+      # Optional: SSL
+      SKIP_SSL_VERIFICATION: ${SKIP_SSL_VERIFICATION:-false}
+
+      # Optional: Proxy (uncomment if needed)
+      # PROXY_SCHEME: ${PROXY_SCHEME}
+      # PROXY_HOST: ${PROXY_HOST}
+      # PROXY_PORT: ${PROXY_PORT}
+      # PROXY_USERNAME: ${PROXY_USERNAME}
+      # PROXY_PASSWORD: ${PROXY_PASSWORD}
+
+      # Optional: Performance
+      # MAX_REQUESTS_PER_SECOND: ${MAX_REQUESTS_PER_SECOND:-10}
+      # CONNECTION_TIME_TO_LIVE: ${CONNECTION_TIME_TO_LIVE:-300}
+
+      # Optional: Debug/Build
+      # CONVERT_ONLY: ${CONVERT_ONLY:-false}
+      # ASCIIDOC_BUILD_FOLDER: ${ASCIIDOC_BUILD_FOLDER}
+      # REST_API_VERSION: ${REST_API_VERSION:-v2}
+
+      # Optional: Custom Attributes
+      # ATTRIBUTES: ${ATTRIBUTES}
+
+    # Override entrypoint to use our custom script
+    # entrypoint: /bin/sh
+    # command: ["-c", "cd /var/asciidoc-root-folder && /opt/publish.sh"]

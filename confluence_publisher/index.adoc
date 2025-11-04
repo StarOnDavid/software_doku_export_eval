@@ -1,0 +1,122 @@
+= Software Documentation Export - Test
+:toc: left
+:toclevels: 3
+:icons: font
+:source-highlighter: highlightjs
+
+== Übersicht
+
+Dies ist eine Test-Dokumentation für den Confluence Publisher Export.
+
+[[introduction]]
+== Einführung
+
+Diese Dokumentation demonstriert alle wichtigen Features des Confluence Publishers:
+
+* Hierarchische Seitenstruktur mit Unterseiten
+* Interne Links (Anker innerhalb einer Seite)
+* Cross-Page-Links (Links zu anderen Seiten)
+* Code-Beispiele und Formatierung
+* Bilder und Attachments
+
+[[internal-anchor-demo]]
+== Demo: Interne Links
+
+Hier ist ein Abschnitt mit einem expliziten Anker.
+
+=== Unterabschnitt 1
+
+Dies ist ein Unterabschnitt mit implizitem Anker.
+
+=== Unterabschnitt 2
+
+Hier verweisen wir auf den <<internal-anchor-demo,Demo-Abschnitt>> und auf <<introduction,die Einführung>>.
+
+Man kann auch auf Unterabschnitte verweisen: <<_unterabschnitt_1>>.
+
+== Cross-Page-Links
+
+Diese Seite hat mehrere Unterseiten:
+
+* <<index/architecture.adoc#,Architektur-Übersicht>> - Beschreibung der Software-Architektur
+* <<index/tutorials.adoc#,Tutorials>> - Schritt-für-Schritt-Anleitungen
+
+Verweis auf spezifischen Abschnitt auf einer Unterseite:
+<<index/architecture.adoc#components,Komponenten-Beschreibung>>
+
+== Code-Beispiel
+
+[source,java]
+----
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, Confluence!");
+    }
+}
+----
+
+== Admonitions
+
+NOTE: Dies ist eine wichtige Information.
+
+TIP: Dies ist ein hilfreicher Tipp für den Leser.
+
+WARNING: Achtung! Dies ist eine Warnung.
+
+IMPORTANT: Dies ist besonders wichtig zu beachten.
+
+CAUTION: Vorsicht bei diesem Thema!
+
+== Tabellen
+
+|===
+|Feature |Status |Bemerkung
+
+|Unterseiten
+|✅ Funktioniert
+|Ordnerbasierte Hierarchie
+
+|Interne Links
+|✅ Funktioniert
+|AsciiDoc Anker
+
+|Cross-Page Links
+|✅ Funktioniert
+|Relative Pfade
+
+|Edit-Schutz
+|⚠️ Manuell
+|Confluence Restrictions
+
+|Bi-direktionale Sync
+|❌ Nicht unterstützt
+|One-Way nur
+|===
+
+== Listen
+
+=== Ungeordnete Liste
+
+* Erster Punkt
+** Unterpunkt 1
+** Unterpunkt 2
+*** Ganz tief verschachtelt
+* Zweiter Punkt
+* Dritter Punkt
+
+=== Geordnete Liste
+
+. Schritt 1
+. Schritt 2
+.. Unterschritt 2.1
+.. Unterschritt 2.2
+. Schritt 3
+
+== Fazit
+
+Zurück zum <<introduction,Anfang der Seite>>.
+
+Weitere Informationen in den Unterseiten:
+
+* <<index/architecture.adoc#,Architektur>>
+* <<index/tutorials.adoc#,Tutorials>>

@@ -1,0 +1,72 @@
+= Architektur-Übersicht
+:toc: left
+:icons: font
+
+== Einleitung
+
+Diese Seite beschreibt die Architektur unserer Software.
+
+Zurück zur <<../index.adoc#,Hauptseite>>.
+
+[[components]]
+== Komponenten
+
+Die Software besteht aus folgenden Hauptkomponenten:
+
+=== Frontend
+
+* React-basierte Single Page Application
+* Redux für State Management
+* Material-UI Komponenten
+
+=== Backend
+
+Detaillierte Informationen zum Backend finden sich auf der
+<<architecture/backend.adoc#,Backend-Unterseite>>.
+
+[[backend-summary]]
+=== Backend-Zusammenfassung
+
+* REST API mit Spring Boot
+* PostgreSQL Datenbank
+* Redis Cache
+* Kafka Message Queue
+
+[[deployment]]
+== Deployment
+
+Die Anwendung wird mittels Docker und Kubernetes deployed.
+
+=== Infrastruktur
+
+[source,yaml]
+----
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 3
+  template:
+    spec:
+      containers:
+      - name: app
+        image: myapp:latest
+        ports:
+        - containerPort: 8080
+----
+
+== Interner Verweis-Test
+
+Hier ein Verweis auf die <<components,Komponenten-Übersicht>> weiter oben.
+
+Und ein Verweis auf das <<deployment,Deployment-Kapitel>>.
+
+== Verweis auf andere Seiten
+
+* Zurück zur <<../index.adoc#,Hauptseite>>
+* Siehe auch <<../index.adoc#code-beispiel,Code-Beispiel auf der Hauptseite>>
+* Mehr Details: <<architecture/backend.adoc#,Backend-Details>>
+* Tutorials: <<tutorials.adoc#,Schritt-für-Schritt-Anleitungen>>
+
+NOTE: Diese Architektur ist für den Test-Export nach Confluence gedacht.

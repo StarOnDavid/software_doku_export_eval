@@ -1,0 +1,30 @@
+# Environment variables
+.env
+
+# IDE
+.idea/
+*.iml
+*.iws
+.vscode/
+
+# Build output
+build/
+target/
+*.log
+.gradle/
+*.zip
+arc42-template-master/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.pid
+*.seed
+*.pid.lock
+
+# Generated files
+CLAUDE/
+
+gradle.properties

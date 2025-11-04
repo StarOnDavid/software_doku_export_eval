@@ -1,0 +1,90 @@
+= Backend-Details
+:toc: left
+:icons: font
+:source-highlighter: highlightjs
+
+== Backend-Architektur
+
+Dies ist eine Unter-Unterseite, die die Backend-Architektur im Detail beschreibt.
+
+=== Navigation
+
+* <<../../index.adoc#,Zurück zur Hauptseite>>
+* <<../architecture.adoc#,Zurück zur Architektur-Übersicht>>
+* <<../architecture.adoc#backend-summary,Backend-Zusammenfassung auf Parent-Seite>>
+
+[[rest-api]]
+== REST API
+
+Die REST API ist mit Spring Boot implementiert.
+
+[[endpoints]]
+=== Endpoints
+
+[source,java]
+----
+@RestController
+@RequestMapping("/api/v1")
+public class UserController {
+
+    @GetMapping("/users")
+    public List<User> getUsers() {
+        return userService.findAll();
+    }
+
+    @PostMapping("/users")
+    public User createUser(@RequestBody User user) {
+        return userService.save(user);
+    }
+}
+----
+
+[[database]]
+== Datenbank
+
+PostgreSQL wird als Hauptdatenbank verwendet.
+
+=== Schema
+
+|===
+|Tabelle |Beschreibung
+
+|users
+|Benutzerdaten
+
+|orders
+|Bestellungen
+
+|products
+|Produktkatalog
+|===
+
+[[caching]]
+== Caching-Strategie
+
+Redis wird für Performance-kritische Daten verwendet.
+
+[source,java]
+----
+@Cacheable(value = "users", key = "#id")
+public User getUserById(Long id) {
+    return userRepository.findById(id)
+        .orElseThrow(() -> new UserNotFoundException(id));
+}
+----
+
+== Interne Verweise
+
+* Zurück zu <<rest-api,REST API>>
+* Siehe auch <<database,Datenbank-Schema>>
+* Mehr zu <<caching,Caching>>
+
+== Cross-Page-Verweise
+
+* <<../../index.adoc#introduction,Einführung auf der Hauptseite>>
+* <<../architecture.adoc#deployment,Deployment-Information>>
+* <<../tutorials.adoc#,Tutorial-Seite>>
+
+TIP: Diese Seite demonstriert Links über mehrere Hierarchie-Ebenen.
+
+WARNING: Bei tiefen Hierarchien auf korrekte relative Pfade achten!

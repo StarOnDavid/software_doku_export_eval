@@ -1,0 +1,284 @@
+= ambiHome Architecture
+:revealjsdir: https://cdn.jsdelivr.net/npm/reveal.js@3.9.2
+:revealjs_customtheme: themes/ambihome-theme.css
+:revealjs_slideNumber: true
+:revealjs_history: true
+:revealjs_center: true
+:revealjs_transition: slide
+:source-highlighter: highlightjs
+
+[.title-slide]
+== ambiHome Smart Living Platform
+
+Architektur-Präsentation
+
+November 2024
+
+== Agenda
+
+* Vision & Ziele
+* Systemarchitektur
+* Technologie-Stack
+* Qualitätsmerkmale
+* Roadmap
+
+[.notes]
+--
+Willkommen zur Architektur-Präsentation der ambiHome Platform
+--
+
+== Vision
+
+[%step]
+* **Smart Living** für jedermann
+* Intuitive Steuerung
+* Datenschutz & Sicherheit
+* Offene Standards
+
+[.dark-box]
+== Unsere Mission
+
+"Wir schaffen intelligente Wohnräume, die das Leben einfacher und komfortabler machen."
+
+== System-Übersicht
+
+image::05_building_blocks-DE.png[width=700]
+
+Die modulare Architektur unserer Plattform
+
+== Technologie-Stack
+
+[.columns]
+====
+[.column]
+--
+**Backend**
+
+* Spring Boot
+* PostgreSQL
+* Redis Cache
+* Message Queue
+--
+
+[.column]
+--
+**Frontend**
+
+* React
+* TypeScript
+* Material-UI
+* PWA
+--
+====
+
+== Code-Beispiel: Device Control
+
+[source,java]
+----
+@Service
+public class DeviceControlService {
+
+    public void switchDevice(String deviceId,
+                            boolean state) {
+        Device device = deviceRepo
+            .findById(deviceId)
+            .orElseThrow();
+
+        device.setState(state);
+        deviceRepo.save(device);
+
+        eventBus.publish(
+            new DeviceStateChanged(device)
+        );
+    }
+}
+----
+
+== Qualitätsmerkmale
+
+image::01_2_iso-25010-topics-EN-2023.drawio.png[width=750]
+
+Basierend auf ISO 25010
+
+== Wichtige Qualitätsziele
+
+|===
+|Merkmal |Priorität |Maßnahmen
+
+|*Sicherheit*
+|Sehr hoch
+|End-to-End-Verschlüsselung, 2FA
+
+|*Verfügbarkeit*
+|Hoch
+|99.9% Uptime, Redundanz
+
+|*Usability*
+|Hoch
+|User Tests, A/B Testing
+
+|*Performance*
+|Mittel
+|Caching, CDN
+|===
+
+== Querschnittliche Konzepte
+
+image::08-concepts-DE.drawio.png[width=700]
+
+Übergreifende Lösungsansätze
+
+== Architektur-Entscheidungen
+
+=== Microservices vs. Monolith
+
+**Entscheidung:** Modularer Monolith mit Service-Grenzen
+
+**Begründung:**
+
+* Einfacheres Deployment
+* Geringere Komplexität
+* Spätere Migration möglich
+
+=== Event-Driven Architecture
+
+**Vorteile:**
+
+[%step]
+* Lose Kopplung
+* Skalierbar
+* Auditierbar
+* Fehlertoleranz
+
+[.highlight-box]
+== Besonderes Feature
+
+*Offline-First Architektur*
+
+Alle Geräte funktionieren auch ohne Internet-Verbindung
+
+== Sicherheitskonzept
+
+[%step]
+. **Authentifizierung:** OAuth 2.0 + 2FA
+. **Autorisierung:** Role-Based Access Control
+. **Verschlüsselung:** TLS 1.3, AES-256
+. **Audit-Logs:** Alle Zugriffe protokolliert
+
+== Deployment-Architektur
+
+[source,yaml]
+----
+# Kubernetes Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ambihome-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ambihome-api
+  template:
+    spec:
+      containers:
+      - name: api
+        image: ambihome/api:latest
+        ports:
+        - containerPort: 8080
+----
+
+== Performance-Optimierung
+
+[.columns]
+====
+[.column]
+--
+**Caching-Strategie**
+
+* Redis für Session
+* Browser-Cache
+* CDN für Assets
+--
+
+[.column]
+--
+**Database**
+
+* Connection Pooling
+* Query-Optimierung
+* Read Replicas
+--
+====
+
+== Monitoring & Observability
+
+* **Logging:** ELK Stack
+* **Metrics:** Prometheus + Grafana
+* **Tracing:** Jaeger
+* **Alerting:** PagerDuty
+
+> "You can't improve what you don't measure"
+
+== Herausforderungen
+
+=== Gelöste Probleme
+
+* Real-time Synchronisation
+* Device-Discovery
+* Firmware-Updates
+
+=== Offene Themen
+
+* Multi-Tenant Support
+* Voice Control Integration
+* AI-basierte Automatisierung
+
+== Roadmap 2025
+
+[%step]
+* Q1: Voice Assistant Integration
+* Q2: Mobile App Redesign
+* Q3: AI-Szenarien
+* Q4: Matter-Protokoll Support
+
+[.dark-box]
+== Nächste Schritte
+
+. **Phase 1:** Beta-Testing mit ausgewählten Kunden
+. **Phase 2:** Public Launch
+. **Phase 3:** Integration neuer Geräte
+
+== Team
+
+* **Architektur:** 3 Senior Engineers
+* **Backend:** 5 Entwickler
+* **Frontend:** 4 Entwickler
+* **QA:** 2 Tester
+* **DevOps:** 2 Engineers
+
+link:https://ambihome.com/careers[.button]#Wir stellen ein!#
+
+== Fragen?
+
+**Kontakt:**
+
+📧 tech@ambihome.com
+
+🌐 https://ambihome.com
+
+📱 GitHub: @ambihome
+
+[.notes]
+--
+Zeit für Fragen aus dem Publikum
+--
+
+== Vielen Dank!
+
+[.highlight-box]
+====
+**Folien & Code:**
+
+https://github.com/ambihome/architecture
+====

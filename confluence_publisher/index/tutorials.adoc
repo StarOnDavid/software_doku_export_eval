@@ -1,0 +1,148 @@
+= Tutorials
+:toc: left
+:icons: font
+:source-highlighter: highlightjs
+
+== Tutorial-Übersicht
+
+Diese Seite enthält verschiedene Schritt-für-Schritt-Anleitungen.
+
+Navigation: <<../index.adoc#,Zurück zur Hauptseite>>
+
+[[getting-started]]
+== Getting Started
+
+=== Voraussetzungen
+
+Bevor Sie beginnen, stellen Sie sicher, dass folgendes installiert ist:
+
+* Java 17 oder höher
+* Maven 3.8+
+* Docker Desktop
+* Git
+
+[[installation]]
+=== Installation
+
+. Repository klonen:
++
+[source,bash]
+----
+git clone https://github.com/example/myapp.git
+cd myapp
+----
+
+. Dependencies installieren:
++
+[source,bash]
+----
+mvn clean install
+----
+
+. Anwendung starten:
++
+[source,bash]
+----
+mvn spring-boot:run
+----
+
+[[first-api-call]]
+== Erster API-Call
+
+Nachdem Sie die <<installation,Installation>> abgeschlossen haben:
+
+[source,bash]
+----
+curl http://localhost:8080/api/v1/users
+----
+
+Erwartete Antwort:
+
+[source,json]
+----
+[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "email": "john@example.com"
+  }
+]
+----
+
+[[docker-setup]]
+== Docker Setup
+
+=== Docker Image bauen
+
+[source,bash]
+----
+docker build -t myapp:latest .
+----
+
+=== Container starten
+
+[source,bash]
+----
+docker run -p 8080:8080 myapp:latest
+----
+
+[[testing]]
+== Testing
+
+=== Unit Tests ausführen
+
+[source,bash]
+----
+mvn test
+----
+
+=== Integration Tests
+
+[source,bash]
+----
+mvn verify -P integration-tests
+----
+
+== Verweis auf Architektur
+
+Für mehr Details zur Architektur, siehe:
+
+* <<architecture.adoc#,Architektur-Übersicht>>
+* <<architecture.adoc#components,Komponenten-Beschreibung>>
+* <<architecture/backend.adoc#,Backend-Details>>
+* <<architecture/backend.adoc#rest-api,REST API Implementierung>>
+
+== Troubleshooting
+
+[[port-conflict]]
+=== Port bereits belegt
+
+Falls Port 8080 bereits belegt ist:
+
+[source,bash]
+----
+# Andern Port verwenden
+mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8081
+----
+
+[[database-connection]]
+=== Datenbankverbindung fehlgeschlagen
+
+Prüfen Sie die Konfiguration in `application.properties`:
+
+[source,properties]
+----
+spring.datasource.url=jdbc:postgresql://localhost:5432/mydb
+spring.datasource.username=user
+spring.datasource.password=password
+----
+
+Siehe auch: <<architecture/backend.adoc#database,Datenbank-Konfiguration>>
+
+== Weiterführende Links
+
+* <<../index.adoc#,Zurück zur Hauptseite>>
+* <<architecture.adoc#deployment,Deployment-Anleitung>>
+* <<getting-started,Zurück zu Getting Started>>
+
+IMPORTANT: Bei Problemen siehe <<troubleshooting,Troubleshooting-Abschnitt>>.

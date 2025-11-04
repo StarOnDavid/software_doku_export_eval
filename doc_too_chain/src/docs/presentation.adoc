@@ -1,0 +1,99 @@
+= arc42 Architecture Template
+:revealjsdir: https://cdn.jsdelivr.net/npm/reveal.js@3.9.2
+:revealjs_theme: black
+:revealjs_slideNumber: true
+:revealjs_history: true
+:revealjs_center: true
+:revealjs_transition: slide
+:source-highlighter: highlightjs
+
+== Willkommen
+
+Eine Präsentation über die arc42 Architektur-Dokumentation
+
+[.notes]
+--
+Dies ist eine Notiz für den Präsentator
+--
+
+== Agenda
+
+* Einführung in arc42
+* Bausteinsicht
+* Laufzeitsicht
+* Deployment
+
+== Was ist arc42?
+
+[%step]
+* Ein Template für Architektur-Dokumentation
+* Strukturiert und bewährt
+* Flexibel einsetzbar
+* Open Source
+
+== Bausteinsicht
+
+image::05_building_blocks-DE.png[width=600]
+
+Die Bausteinsicht zeigt die statische Struktur des Systems
+
+== Qualitätsmerkmale
+
+image::01_2_iso-25010-topics-EN-2023.drawio.png[width=700]
+
+ISO 25010 Qualitätsmodell
+
+== Querschnittliche Konzepte
+
+image::08-concepts-DE.drawio.png[width=650]
+
+Übergreifende Konzepte und Lösungsansätze
+
+== Vorteile von arc42
+
+[%step]
+* Strukturierte Dokumentation
+* Bewährte Gliederung
+* Stakeholder-orientiert
+* Wartbar und erweiterbar
+
+== Code-Beispiel
+
+[source,java]
+----
+public class Architecture {
+    public void document() {
+        System.out.println("Use arc42!");
+    }
+}
+----
+
+== Vertikale Slides
+
+=== Sub-Slide 1
+
+Navigation nach unten möglich
+
+=== Sub-Slide 2
+
+Mit den Pfeiltasten navigieren
+
+== Deployment
+
+* Docker Container
+* Kubernetes
+* Cloud-native
+
+== Zusammenfassung
+
+[%step]
+* arc42 ist ein mächtiges Template
+* Strukturierte Architektur-Doku
+* Leicht verständlich
+* Für Teams geeignet
+
+== Vielen Dank!
+
+Fragen?
+
+https://arc42.org
