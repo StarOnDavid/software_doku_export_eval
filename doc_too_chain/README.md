@@ -47,22 +47,6 @@ Diese Anleitung beschreibt, wie Sie mit docToolchain arc42-Architekturdokumentat
 
 **Ausgabe:** `build/pdf/arc42-template.pdf`
 
-### HTML und PDF gleichzeitig generieren
-
-```bash
-./dtcw docker generateHTML generatePDF
-```
-
-### Generierte Dateien prüfen
-
-```bash
-# HTML-Dateien anzeigen
-ls -lh build/html5/
-
-# PDF-Dateien anzeigen
-ls -lh build/pdf/
-```
-
 ---
 
 ## Nach Confluence publizieren
@@ -98,12 +82,131 @@ Das Skript erstellt automatisch:
 - Lädt alle referenzierten Bilder als Attachments hoch
 - Erstellt eine hierarchische Struktur basierend auf der Dokumentengliederung
 
-### Confluence API-Token erstellen
+### Änderungen aus Confluence zurückholen (exportConfluence)
 
-1. Gehen Sie zu: https://id.atlassian.com/manage-profile/security/api-tokens
-2. Klicken Sie auf "Create API token"
-3. Geben Sie einen Namen ein (z.B. "docToolchain")
-4. Kopieren Sie den generierten Token
+⚠️ **Wichtig:** docToolchain unterstützt einen **bidirektionalen Workflow** mit der `exportConfluence` Funktion!
+
+#### Voraussetzungen
+
+- docToolchain Version 2.2 oder höher
+- **Pandoc** muss installiert sein: `brew install pandoc` (macOS) oder siehe [pandoc.org](https://pandoc.org/installing.html)
+
+#### Workflow: Confluence → AsciiDoc
+
+**1. Confluence Space exportieren**
+
+1. Gehen Sie in Confluence zu: **Space Settings** → **Manage Space** → **Export Space**
+2. Wählen Sie **HTML** oder **XML** Export
+3. Laden Sie die ZIP-Datei herunter
+4. Entpacken Sie die Datei in ein Verzeichnis, z.B. `confluence_export/`
+
+**2. Konfiguration anpassen**
+
+In `docToolchainConfig.groovy`:
+
+```groovy
+confluence.with {
+    export = [
+        srcDir: 'confluence_export',    // Verzeichnis mit Confluence-Export
+        destDir: 'src/docs'             // Zielverzeichnis für AsciiDoc
+    ]
+}
+```
+
+**3. Export durchführen**
+
+```bash
+# Mit Docker
+./dtcw docker exportConfluence
+
+# Mit Konfiguration
+./dtcw docker exportConfluence \
+  -Pconfluence.export.srcDir=confluence_export \
+  -Pconfluence.export.destDir=src/docs
+```
+
+**4. Ergebnis**
+
+docToolchain erstellt:
+- ✅ AsciiDoc-Dateien für jede Confluence-Seite
+- ✅ Hierarchische Struktur entsprechend der Seitenstruktur
+- ✅ Bilder als Attachments
+- ✅ Navigation und Menü-Struktur
+
+#### Unterstützte Confluence-Features
+
+- ✅ Textformatierung (fett, kursiv, etc.)
+- ✅ Links (intern und extern)
+- ✅ Bilder und Attachments
+- ✅ Admonitions (Info, Warning, etc.)
+- ✅ Listen (geordnet und ungeordnet)
+- ✅ Code-Blöcke mit Syntax-Highlighting
+- ✅ Tabellen (einfache)
+- ✅ Anker und Sprungmarken
+- ✅ Lucidchart-Diagramme
+
+#### Bekannte Limitierungen
+
+- ❌ Tabellen mit colspan/rowspan
+- ❌ Layout-Sektionen
+- ❌ Kommentare
+- ❌ Expand-Blöcke
+- ⚠️ Round-Trip (AsciiDoc → Confluence → AsciiDoc) kann Formatierung verlieren
+
+#### Best Practices für bidirektionale Workflows
+
+**Empfohlener Workflow:**
+
+1. **AsciiDoc als Master:** Verwenden Sie AsciiDoc-Dateien als "Single Source of Truth"
+2. **Confluence als Publikationsplattform:** Publizieren Sie regelmäßig nach Confluence
+3. **Manuelle Änderungen dokumentieren:** Wenn Änderungen in Confluence gemacht werden:
+   - Exportieren Sie den Space
+   - Führen Sie `exportConfluence` aus
+   - Vergleichen Sie die Änderungen (`git diff`)
+   - Übernehmen Sie relevante Änderungen manuell in die AsciiDoc-Dateien
+   - Committen Sie die Änderungen
+
+**Alternative: Edit-Sperre in Confluence**
+
+Um ungewollte Änderungen in Confluence zu vermeiden:
+
+```groovy
+confluence.with {
+    // Warnung am Anfang jeder Seite
+    extraPageContent = '''
+    <ac:structured-macro ac:name="warning">
+      <ac:parameter ac:name="title">Generierte Dokumentation</ac:parameter>
+      <ac:rich-text-body>
+        Diese Seite wird automatisch aus AsciiDoc generiert. 
+        Änderungen hier werden beim nächsten Publish überschrieben!
+        Bitte ändern Sie die Quelldateien im Repository.
+      </ac:rich-text-body>
+    </ac:structured-macro>
+    '''
+}
+```
+
+#### Beispiel: Änderungen aus Confluence übernehmen
+
+```bash
+# 1. Confluence Space exportieren und entpacken
+unzip confluence-export.zip -d confluence_export/
+
+# 2. Export durchführen
+./dtcw docker exportConfluence
+
+# 3. Änderungen prüfen
+git diff src/docs/
+
+# 4. Relevante Änderungen committen
+git add src/docs/
+git commit -m "docs: Update from Confluence changes"
+
+# 5. Zurück nach Confluence publizieren
+./dtcw docker publishToConfluence \
+  -PconfluenceUser=<EMAIL> \
+  -PconfluencePass=<TOKEN>
+```
 
 ---
 
